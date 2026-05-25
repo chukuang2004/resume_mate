@@ -264,22 +264,25 @@ class PDFProcessor:
             logger.error(f"获取PDF信息失败: {e}")
             raise
 
-# 创建全局实例
-pdf_processor = PDFProcessor()
+try:
+    pdf_processor = PDFProcessor()
+except ImportError:
+    pdf_processor = None
+    logging.warning("PDFProcessor unavailable - PyMuPDF not installed")
 
-# 便捷函数
+def _require_processor() -> "PDFProcessor":
+    if pdf_processor is None:
+        raise ImportError("PyMuPDF is required for PDF processing. Run: pip install pymupdf")
+    return pdf_processor
+
 def extract_pdf_text(pdf_path: str) -> str:
-    """提取PDF文本的便捷函数"""
-    return pdf_processor.extract_text(pdf_path)
+    return _require_processor().extract_text(pdf_path)
 
 def extract_pdf_images(pdf_path: str, output_dir: str = None) -> List[Dict[str, Any]]:
-    """提取PDF图片的便捷函数"""
-    return pdf_processor.extract_images(pdf_path, output_dir)
+    return _require_processor().extract_images(pdf_path, output_dir)
 
 def process_pdf_with_ocr(pdf_path: str, output_dir: str = None) -> Tuple[str, List[Dict[str, Any]]]:
-    """处理PDF并包含OCR的便捷函数"""
-    return pdf_processor.extract_text_with_ocr(pdf_path, output_dir)
+    return _require_processor().extract_text_with_ocr(pdf_path, output_dir)
 
 def get_pdf_metadata(pdf_path: str) -> Dict[str, Any]:
-    """获取PDF元数据的便捷函数"""
-    return pdf_processor.get_pdf_info(pdf_path)
+    return _require_processor().get_pdf_info(pdf_path)

@@ -1,42 +1,41 @@
-# Web框架
+# Web
 fastapi==0.115.6
 uvicorn[standard]==0.32.1
 python-multipart==0.0.20
 
-# 数据库
+# Database
 sqlalchemy==2.0.23
 alembic==1.12.1
-# sqlite3 是Python标准库，无需安装
 
-# LangChain相关
+# LangChain
 langchain==0.3.27
 langchain-openai==0.3.33
 langchain-core>=0.3.72,<1.0.0
 langchain-experimental==0.3.5rc1
 
-# 向量数据库
+# Vector DB
 chromadb>=1.0.20
 
-# 文档处理
+# Document processing
+pymupdf>=1.24.0
 pypdf2==3.0.1
 python-docx==0.8.11
 openpyxl==3.1.2
 
-# 工具库
+# Utilities
 pydantic>=2.7.4,<3.0.0
 python-dotenv==1.0.0
 httpx>=0.27.0
 aiofiles==23.2.1
 
-# MCP相关
+# MCP
 langchain-mcp-adapters>=0.1.0
 mcp>=1.0.0
-puppeteer>=1.0.0
 
-# 任务调度
+# Scheduler
 apscheduler>=3.10.0
 
-# 开发工具
+# Dev tools
 pytest==7.4.3
 pytest-asyncio==0.21.1
 black==23.11.0

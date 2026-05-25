@@ -6,7 +6,7 @@ module.exports = function(app) {
   app.use(
     '/api',
     createProxyMiddleware({
-      target: 'http://116.62.139.58:7880',
+      target: 'http://localhost:7880',
       changeOrigin: true,
       // 只代理 /api 开头的请求，HMR 请求不会被匹配到这里
       pathRewrite: {
